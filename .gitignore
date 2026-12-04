@@ -1,0 +1,20 @@
+#Dependencies
+node_modules/
+frontend/node_modules
+backend/node_modules
+
+#Environment Variables
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+#Build outputs & logs
+frontend/dist
+frontend/build
+*.log
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
