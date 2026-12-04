@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import ReactMarkdown from 'react-markdown'
+import { API_URL } from "../api";
 
 function Roadmap() {
   const navigate = useNavigate();
@@ -31,7 +32,7 @@ function Roadmap() {
     setError("");
 
     try {
-      const response = await fetch("http://localhost:5000/api/roadmap", {
+      const response = await fetch(`${API_URL}/api/roadmap`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

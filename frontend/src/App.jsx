@@ -1,31 +1,4 @@
-// import React from 'react'
-// import Navbar from './components/Navbar'
-// import Home from './pages/Home'
-// import Login from './pages/Login'
-// import Interests from './pages/Interests'
-// import Roadmap from './pages/Roadmap'
-// import { Routes,Route} from 'react-router-dom'
 
-
-// function App() {
-//   return (
-//     <div>
-//       <Navbar />
-//       <Routes>
-//         <Route path="/" element={<Home />} />
-//         <Route path="/login" element={<Login />} />
-//         <Route path="/interests" element={<Interests />} />
-//         <Route path="/roadmap" element={<Roadmap />} />
-
-
-//       </Routes>
-    
-    
-//     </div>
-//   )
-// }
-
-// export default App
 import React from "react";
 import  { useRef, useState } from "react";
 import Navbar from "./components/Navbar";
@@ -33,6 +6,7 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Interests from "./pages/Interests";
 import Roadmap from "./pages/Roadmap";
+import { API_URL } from "./api";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -81,7 +55,7 @@ function App() {
     scrollToSection(roadmapRef);
 
     try {
-      const res = await fetch("http://localhost:5000/api/roadmap", {
+      const res = await fetch(`${API_URL}/api/roadmap`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
