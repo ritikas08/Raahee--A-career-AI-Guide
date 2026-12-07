@@ -150,10 +150,10 @@ function Login({ onLoginSuccess }) {
   };
 
   return (
-    <section className="flex justify-center items-center py-12 sm:py-16 px-4 sm:px-6 bg-cyan-50">
-      <div className="w-full max-w-md bg-cyan-100 p-5 sm:p-8 rounded-2xl shadow-md border border-cyan-200">
+    <section className="w-full flex justify-center items-center py-8 sm:py-14 px-4 sm:px-6 overflow-x-hidden bg-cyan-50">
+      <div className="w-full max-w-md mx-auto bg-cyan-100 p-5 sm:p-8 rounded-2xl shadow-md border border-cyan-200">
         <div className="text-center mb-5 sm:mb-6">
-          <h2 className="text-xl sm:text-2xl font-bold text-cyan-950">
+          <h2 className="text-xl sm:text-2xl font-bold text-center text-cyan-950 mb-5">
             Student Login
           </h2>
         </div>
@@ -176,7 +176,7 @@ function Login({ onLoginSuccess }) {
                 validate: (val) =>
                   val.trim().length > 0 || "Please enter a valid name",
               })}
-              className="w-full text-base sm:text-sm px-3.5 py-2.5 border border-cyan-200 rounded-lg bg-white text-cyan-950 focus:outline-none focus:ring-2 focus:ring-cyan-900"
+              className="w-full min-w-0 text-base sm:text-sm px-3.5 py-2.5 border border-cyan-200 rounded-lg bg-white text-cyan-950 focus:outline-none focus:ring-2 focus:ring-cyan-900"
             />
             {errors.name && (
               <p className="text-red-600 text-xs mt-1">{errors.name.message}</p>
@@ -202,7 +202,7 @@ function Login({ onLoginSuccess }) {
                   message: "Please enter a valid email address",
                 },
               })}
-              className="w-full text-base sm:text-sm px-3.5 py-2.5 border border-cyan-200 rounded-lg bg-white text-cyan-950 focus:outline-none focus:ring-2 focus:ring-cyan-900"
+              className="w-full min-w-0 text-base sm:text-sm px-3.5 py-2.5 border border-cyan-200 rounded-lg bg-white text-cyan-950 focus:outline-none focus:ring-2 focus:ring-cyan-900"
             />
             {errors.email && (
               <p className="text-red-600 text-xs mt-1">
@@ -219,7 +219,7 @@ function Login({ onLoginSuccess }) {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full sm:w-auto bg-cyan-950 hover:bg-cyan-800 disabled:opacity-60 text-base sm:text-sm text-white font-medium rounded-lg px-6 py-3 sm:py-2.5 shadow-sm transition duration-200 cursor-pointer"
+              className="w-full sm:w-auto bg-cyan-950 hover:bg-cyan-800 disabled:opacity-60 text-base sm:text-sm text-white font-medium rounded-lg px-6 py-2.5 sm:py-2.5 shadow-sm transition duration-200 cursor-pointer"
             >
               {submitting ? "Logging in..." : "Submit"}
             </button>
