@@ -8,7 +8,7 @@ const Home = ({ onGetStarted }) => {
         className="opacity-30 absolute inset-0  bg-cover bg-center pointer-events-none"
         style={{ backgroundImage: "url('/images/download.jpeg')",
           backgroundSize: "contain",
-          backgroundPosition: "center 80%",
+          backgroundPosition: "center",
           backgroundRepeat: "no-repeat"
          }}
       />
