@@ -40,8 +40,8 @@ const Interests = ({ user, onSubmitInterests, loading }) => {
   };
 
   return (
-    <section className="pt-20 pb-20 px-4 flex items-center justify-center bg-cyan-50">
-      <div className="w-full max-w-lg bg-cyan-100 p-8 rounded-2xl shadow-md border border-cyan-100">
+    <section className="pt-20 pb-20 px-4 py-6 flex items-center justify-center bg-cyan-50">
+      <div className="w-full max-w-3xl mx-auto  bg-cyan-100 p-8 rounded-2xl shadow-md border border-cyan-100">
         <h1 className="text-2xl font-bold text-center text-cyan-950 mb-6">
           {studentName
             ? `Hey ${studentName}, Select your stream and tell us your interests`
@@ -131,7 +131,7 @@ const Interests = ({ user, onSubmitInterests, loading }) => {
             <button
               type="submit"
               disabled={loading}
-              className="bg-cyan-600 hover:bg-cyan-700 disabled:opacity-60 text-white font-medium px-6 py-2.5 rounded-lg shadow-sm transition duration-200 cursor-pointer"
+              className="bg-cyan-600 hover:bg-cyan-700 disabled:opacity-60 text-white font-medium px-6 py-2.5 sm:w-auto rounded-lg shadow-sm transition duration-200 cursor-pointer"
             >
               {loading ? "Generating Roadmap..." : "Generate Roadmap ↓"}
             </button>
