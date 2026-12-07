@@ -150,8 +150,8 @@ function Login({ onLoginSuccess }) {
   };
 
   return (
-    <section className="w-full flex justify-center items-center py-8 sm:py-14 px-4 sm:px-6 overflow-x-hidden bg-cyan-50">
-      <div className="w-full max-w-md mx-auto bg-cyan-100 p-5 sm:p-8 rounded-2xl shadow-md border border-cyan-200">
+    <section className="w-full flex justify-center items-center py-8 sm:py-14 px-4 sm:px-6 overflow-x-hidden bg-white">
+      <div className="w-full max-w-md mx-auto bg-cyan-50 p-5 sm:p-8 rounded-2xl shadow-md border border-cyan-50">
         <div className="text-center mb-5 sm:mb-6">
           <h2 className="text-xl sm:text-2xl font-bold text-center text-cyan-950 mb-5">
             Student Login

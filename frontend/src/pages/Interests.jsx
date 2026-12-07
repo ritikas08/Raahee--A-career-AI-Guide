@@ -40,8 +40,8 @@ const Interests = ({ user, onSubmitInterests, loading }) => {
   };
 
   return (
-    <section className="pt-20 pb-20 px-4 py-8 sm:py-14 flex items-center justify-center bg-cyan-50 overflow-x-hidden">
-      <div className="w-full max-w-3xl mx-auto  bg-cyan-100 p-5 sm:p-8 rounded-2xl shadow-md border border-cyan-100">
+    <section className="pt-20 pb-20 px-4 py-8 sm:py-14 flex items-center justify-center bg-white overflow-x-hidden">
+      <div className="w-full max-w-3xl mx-auto  bg-cyan-50 p-5 sm:p-8 rounded-2xl shadow-md border border-cyan-50">
         <h1 className="text-xl sm:text-2xlfont-bold text-center text-cyan-950 mb-5 wrap-break-word">
           {studentName
             ? `Hey ${studentName}, Select your stream and tell us your interests`
@@ -111,7 +111,8 @@ const Interests = ({ user, onSubmitInterests, loading }) => {
               id="sector"
               defaultValue=""
               {...register("sector", { required: "Please select a sector" })}
-              className="w-full min-w-0 px-3.5 text-base sm:p-8 py-2.5 border border-cyan-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-cyan-900"
+              className="w-full min-w-0 px-3.5 py-2.5 text-base sm:text-sm border border-cyan-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-cyan-900"
+            
             >
               <option value="" disabled>
               Select Sector

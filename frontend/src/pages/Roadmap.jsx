@@ -78,8 +78,8 @@ function Roadmap() {
 
   if (!interests && !isLoading) {
     return (
-      <section className="pt-24 pb-12 px-4 min-h-screen flex items-center justify-center bg-cyan-50">
-        <div className="max-w-md bg-white p-8 rounded-2xl shadow-md border border-cyan-100 text-center">
+      <section className="pt-24 pb-12 px-4 min-h-screen flex items-center justify-center bg-white">
+        <div className="max-w-md bg-cyan-50 p-8 rounded-2xl shadow-md border border-cyan-100 text-center">
           <h1 className="text-xl font-bold text-cyan-950 mb-2">
             No Interests Found Yet
           </h1>
@@ -101,9 +101,9 @@ function Roadmap() {
   }
 
   return (
-    <section className=" flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-12 pb-14 px-4 py-12 bg-cyan-50">
+    <section className=" flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-12 pb-14 px-4 py-12 bg-white">
       <div className="max-w-4xl mx-auto space-y-6">
-        <div className="bg-white mt-6 p-6 rounded-2xl shadow-sm border border-cyan-100 flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-cyan-50 mt-6 p-6 rounded-2xl shadow-sm border border-cyan-100 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-cyan-950">
               {student?.name ? `${student.name}'s Roadmap` : "Your Career Roadmap"}
@@ -136,7 +136,7 @@ function Roadmap() {
         </div>
 
         {isLoading && (
-          <div className="bg-white p-8 rounded-2xl shadow-sm border border-cyan-100 text-center">
+          <div className="bg-cyan-50 p-8 rounded-2xl shadow-sm border border-cyan-100 text-center">
             <p className="text-cyan-800 font-medium">
               Raahee AI generating your personalized roadmap... Please wait.
             </p>
