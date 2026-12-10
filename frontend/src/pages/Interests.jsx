@@ -40,7 +40,7 @@ const Interests = ({ user, onSubmitInterests, loading }) => {
   };
 
   return (
-    <section className="pt-20 pb-20 px-4 py-8 sm:py-14 flex items-center justify-center bg-white overflow-x-hidden">
+    <section className=" px-4 py-6 sm:py-12 flex items-center justify-center bg-white overflow-x-hidden">
       <div className="w-full max-w-3xl mx-auto  bg-cyan-50 p-5 sm:p-8 rounded-2xl shadow-md border border-cyan-50">
         <h1 className="text-xl sm:text-2xlfont-bold text-center text-cyan-950 mb-5 wrap-break-word">
           {studentName

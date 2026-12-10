@@ -2,7 +2,7 @@ import React from "react";
 
 const Home = ({ onGetStarted }) => {
   return (
-    <div className="relative flex flex-col items-center justify-center h-[calc(100dvh-4rem)] bg-white overflow-hidden px-4 sm:px-6 text-center">
+    <div className="relative flex flex-col items-center justify-center min-h-[calc(100dvh-4rem)] bg-white overflow-hidden px-4 sm:px-6 text-center">
       {/* Background Image Layer */}
       <div
         className="opacity-30 absolute inset-0  bg-cover bg-center pointer-events-none"

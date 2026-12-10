@@ -1,4 +1,3 @@
-
 import React, { useRef, useState } from "react";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -46,9 +45,11 @@ function App() {
       setShowLogin(true);
       scrollToSection(loginRef);
     } else if (section === "interests" && user?.isLoggedIn) {
+
       setShowInterests(true);
       scrollToSection(interestsRef);
     } else if (section === "roadmap" && user?.isLoggedIn) {
+      setShowInterests(false);
       setShowRoadmap(true);
       scrollToSection(roadmapRef);
     }
@@ -89,16 +90,32 @@ function App() {
     setLoading(true);
     setShowRoadmap(true);
     scrollToSection(roadmapRef);
+    setShowInterests(false);
 
     try {
+         const promptText =
+      `Create a clear, practical career roadmap for a Class 12 student based on the following details:
+      Student Name: ${user?.name || "Student"}
+      12th Stream: ${formData.stream}
+      Interests: ${formData.interests}
+      Preferred Sector: ${formData.sector || "Both"}
+
+      Include:
+      1. Private Sector & Skill Path
+      2. Government Sector & Exam Path
+      3. Step-by-Step Action Plan`
+    ;
+  
       const res = await fetch(`${API_URL}/api/roadmap`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: user?.name,
           ...formData,
+          prompt: promptText,
         }),
       });
+  
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Roadmap generation failed");
@@ -111,14 +128,17 @@ function App() {
       setLoading(false);
     }
   };
-
   return (
     <div className="min-h-screen w-full overflow-x-hidden">
       <Navbar user={user} onNavigate={handleNavigate} onLogout={handleLogout} />
 
+      <main className="pt-20 sm:pt-24">
+
+     { !showRoadmap && !showInterests && !showLogin && (
       <div ref={homeRef} className="scroll-mt-16 sm:scroll-mt-20">
         <Home onGetStarted={handleGetStarted} />
       </div>
+)}
 
       {showLogin && !user?.isLoggedIn && (
         <div ref={loginRef} className="scroll-mt-16 sm:scroll-mt-20">
@@ -147,10 +167,14 @@ function App() {
             onRegenerate={() =>
               interestData && handleInterestsSubmit(interestData)
             }
-            onEditInterests={() => scrollToSection(interestsRef)}
+            onEditInterests={() => {
+              setShowInterests(true);
+              scrollToSection(interestsRef);
+            }}
           />
         </div>
       )}
+      </main>
     </div>
   );
 }
